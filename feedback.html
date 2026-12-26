@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Feedback și rapoarte de buguri pentru Crown of the Wilds.">
+<meta name="theme-color" content="#101714">
+<title>Feedback — Crown of the Wilds</title>
+<link rel="canonical" href="https://crownofthewilds.pages.dev/feedback.html">
+<link rel="stylesheet" href="site.css">
+<script defer src="feedback.js"></script>
+</head>
+<body id="sus" class="feedback-page">
+<a class="skip" href="#continut">Mergi la conținut</a>
+<header class="header"><div class="header-inner">
+  <a class="brand" href="index.html" aria-label="Crown of the Wilds, pagina principală"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 10l9 8 6-13 6 13 9-8-4 17H9zM9 31h22M14 35h12"/><path fill="currentColor" d="M20 17l2 4-2 3-2-3z"/></svg><span>Crown <i>of the</i> Wilds<small>STRATEGIE MEDIEVALĂ</small></span></a>
+  <nav aria-label="Navigare principală"><a href="index.html#info">Jocul</a><a href="index.html#trailer">Trailere</a><a href="index.html#dlc">DLC</a><a href="index.html#galerie">Galerie</a><a href="index.html#descarca">Joacă</a><a aria-current="page" href="feedback.html">Feedback</a></nav>
+  <a class="button button-outline header-play" href="https://cutufloc.itch.io/crown-of-the-wilds">Windows · Gratuit <span class="arrow-diagonal" aria-hidden="true"></span></a>
+</div></header>
+<main id="continut" class="section feedback-main">
+  <div class="container">
+    <div class="section-heading"><div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Comunitate și suport</div><h1>Ajută-ne să facem jocul <em>mai bun.</em></h1><p>Ai descoperit un bug, ai o sugestie sau vrei să semnalezi o problemă tehnică? Pregătește aici un raport. Nimic nu este trimis automat.</p></div>
+    <div class="feedback-layout">
+      <form class="report-form" id="report-form" action="#report-form" autocomplete="off" aria-labelledby="report-title">
+        <h2 id="report-title">Raport nou</h2>
+        <div class="notice" role="note"><strong>Raport public</strong><p>GitHub Issues este un registru public. Vei avea nevoie de un cont GitHub pentru a trimite raportul. Nu include nume reale, e-mailuri, parole, coduri de licență, chitanțe, date bancare sau alte informații private.</p></div>
+        <div class="form-row">
+          <label for="report-type">Tipul raportului <select id="report-type" required><option value="Bug">Bug</option><option value="Sugestie">Sugestie</option><option value="Problemă tehnică">Problemă tehnică</option><option value="Feedback">Alt feedback</option></select></label>
+          <label for="report-version">Versiunea jocului <input id="report-version" placeholder="Ex. 0.33.29" maxlength="40"></label>
+        </div>
+        <label for="report-platform">Platformă <select id="report-platform"><option>Windows x64</option><option>Telefon · Android / Chrome</option><option>Telefon · iPhone / Safari</option><option>Altă platformă / necunoscută</option></select></label>
+        <label for="report-summary">Titlu scurt <span class="required" aria-label="obligatoriu">*</span><input id="report-summary" placeholder="Ce ai observat?" maxlength="100" required></label>
+        <label for="report-details">Descrie situația <span class="required" aria-label="obligatoriu">*</span><textarea id="report-details" rows="6" maxlength="900" required placeholder="Ce s-a întâmplat? Ce te așteptai să se întâmple?"></textarea><span class="field-hint">Maximum 900 de caractere.</span></label>
+        <label for="report-steps">Pași de reproducere (opțional)<textarea id="report-steps" rows="4" maxlength="600" placeholder="1. Pornește jocul…&#10;2. Deschide misiunea…"></textarea><span class="field-hint">Poți adăuga o captură pe GitHub după ce deschizi ciorna, fără să expui date private.</span></label>
+        <label for="report-public" class="consent"><input type="checkbox" id="report-public" required><span>Am înțeles că raportul va fi public dacă aleg să-l trimit pe GitHub.</span></label>
+        <button type="submit" class="button button-gold" id="prepare-report">Pregătește ciorna <span aria-hidden="true">→</span></button>
+        <noscript><p class="fine">JavaScript este oprit. Poți pregăti manual un raport public pe <a class="inline-link" href="https://github.com/mariuseduardq132/Crown-of-the-Wilds/issues/new">GitHub Issues</a>.</p></noscript>
+        <p id="report-status" class="field-hint" role="status" aria-live="polite"></p>
+        <section class="report-preview" id="report-preview" aria-labelledby="preview-title" hidden>
+          <h3 id="preview-title">Verifică ciorna</h3><p>Raportul nu este încă trimis. Verifică textul de mai jos. La următorul pas, GitHub va deschide un formular precompletat; doar tu poți apăsa Submit new issue.</p>
+          <strong id="preview-summary"></strong><pre id="preview-body"></pre>
+          <a class="button button-gold" id="open-report" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Deschide ciorna publică în GitHub <span class="arrow-diagonal" aria-hidden="true"></span></a>
+        </section>
+      </form>
+      <aside class="feedback-help" aria-label="Informații pentru feedback">
+        <div class="help-card"><div class="eyebrow">01 · Trimite feedback</div><h2>Cum funcționează?</h2><ol><li>Completează formularul fără date sensibile.</li><li>Verifică ciorna și deschide-o pe GitHub.</li><li>Autentifică-te dacă este nevoie și trimite raportul numai după ce îl verifici.</li></ol><p>Fără cont GitHub? Poți scrie un comentariu public pe pagina jocului de pe itch.io.</p><a class="text-link" href="https://cutufloc.itch.io/crown-of-the-wilds">Comunitatea itch.io <span aria-hidden="true">→</span></a></div>
+        <div class="help-card"><div class="eyebrow">02 · Urmărește progresul</div><h2>Rapoarte și răspunsuri</h2><p>Poți consulta rapoartele publice și răspunsurile echipei în GitHub Issues.</p><a class="text-link" href="https://github.com/mariuseduardq132/Crown-of-the-Wilds/issues">Vezi rapoartele <span aria-hidden="true">→</span></a></div>
+        <div class="help-card"><div class="eyebrow">03 · Pentru proprietar</div><h2>Notificări</h2><p>Deschide GitHub Notifications cu contul tău. În depozitul jocului, opțiunea Watch → Custom → Issues permite urmărirea rapoartelor noi, în funcție de preferințele contului tău. Site-ul acesta nu are o căsuță privată proprie.</p><a class="text-link" href="https://github.com/notifications?query=repo%3Amariuseduardq132%2FCrown-of-the-Wilds">Notificări GitHub (autentificare) <span aria-hidden="true">→</span></a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer><div class="container footer-inner"><span class="footer-brand">Crown of the Wilds</span><a href="index.html">Înapoi la joc</a><a href="#sus">Înapoi sus ↑</a></div></footer>
+</body>
+</html>

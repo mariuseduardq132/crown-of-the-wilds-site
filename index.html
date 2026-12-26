@@ -1,53 +1,190 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crown of the Wilds — Strategie medievală în timp real</title>
-<meta name="description" content="Condu o națiune și cucerește regatele din Crown of the Wilds. Descarcă gratuit jocul de bază pe Windows și telefon sau descoperă The Far Shores.">
-<meta name="theme-color" content="#071719"><link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown of the Wilds — Cucerește-ți regatul</title>
+<meta name="description" content="Crown of the Wilds este un joc de strategie medievală în timp real. Joacă gratuit pe telefon sau descarcă gratuit pentru Windows. Descoperă extensia opțională The Far Shores la 2 €.">
+<meta name="theme-color" content="#101714">
+<meta property="og:title" content="Crown of the Wilds — Cucerește-ți regatul">
+<meta property="og:description" content="Patru națiuni. O lume de cucerit. Jocul de bază gratuit pe Windows și telefon. DLC The Far Shores: 2 €.">
+<meta property="og:url" content="https://crownofthewilds.pages.dev/">
+<meta property="og:image" content="https://crownofthewilds.pages.dev/media/kingdom.webp">
+<link rel="canonical" href="https://crownofthewilds.pages.dev/">
+<link rel="stylesheet" href="site.css">
 <link rel="preload" as="image" href="media/kingdom.webp">
 <script defer src="site.js"></script>
 </head>
 <body id="sus">
-<header><a class="brand" href="#sus"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 10l9 8 6-13 6 13 9-8-4 17H9zM9 31h22M14 35h12"/><path fill="currentColor" d="M20 17l2 4-2 3-2-3z"/></svg>Crown of the Wilds</a>
-<nav><a href="#info">Jocul</a><a href="#trailer">Trailer</a><a href="#dlc">The Far Shores</a></nav>
-<a class="small" href="https://cutufloc.itch.io/crown-of-the-wilds">Descarcă gratuit ↗</a></header>
-<main>
-<section class="hero">
-<div class="land"></div><div class="sun"></div><canvas aria-hidden="true"></canvas>
-<article>
-<small>Strategie medievală în timp real</small>
-<h1>Crown<br><i>of the</i> Wilds</h1>
-<p>Pornești cu o cetate. Unde trimiți primele trupe?</p>
-<div class="downloads"><a class="gold" href="https://cutufloc.itch.io/crown-of-the-wilds">↓ Windows gratuit ↗</a><button type="button" id="install">Joacă gratuit pe telefon</button></div>
-<p class="fine">Windows x64 · Descărcare gratuită prin itch.io</p>
-<a class="watch" href="#trailer" data-play="base"><span>▶</span> Vezi trailerul <time>00:16</time></a>
-</article>
-<button id="motion" aria-pressed="false">Ⅱ &nbsp; Pauză efecte</button>
+<a class="skip" href="#continut">Mergi la conținut</a>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#sus" aria-label="Crown of the Wilds, începutul paginii">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 10l9 8 6-13 6 13 9-8-4 17H9zM9 31h22M14 35h12"/><path fill="currentColor" d="M20 17l2 4-2 3-2-3z"/></svg>
+      <span>Crown <i>of the</i> Wilds<small>STRATEGIE MEDIEVALĂ</small></span>
+    </a>
+    <nav aria-label="Navigare principală"><a href="#info">Jocul</a><a href="#trailer">Trailere</a><a href="#dlc">DLC</a><a href="#galerie">Galerie</a><a href="#descarca">Joacă</a><a href="feedback.html">Feedback</a></nav>
+    <a class="button button-outline header-play" href="https://cutufloc.itch.io/crown-of-the-wilds">Windows · Gratuit <span class="arrow-diagonal" aria-hidden="true"></span></a>
+  </div>
+</header>
+<main id="continut">
+<section class="hero" aria-labelledby="titlu">
+  <div class="land"></div><div class="sun"></div><canvas aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Strategie medievală în timp real</div>
+      <h1 id="titlu"><span>Crown</span><em>of the</em><span>Wilds</span></h1>
+      <p class="hero-tagline">Patru națiuni. O lume de cucerit.</p>
+      <p class="hero-description">Pornești cu o cetate. Îți ridici armata, îți alegi drumul și schimbi soarta regatului. Fiecare decizie contează.</p>
+      <div class="hero-actions">
+        <a class="button button-outline hero-mobile" id="hero-mobile-play" href="https://mariuseduardq132.github.io/Crown-of-the-Wilds/">Joacă pe telefon · Gratuit <span class="arrow-diagonal" aria-hidden="true"></span></a>
+        <a class="button button-gold hero-windows" href="https://cutufloc.itch.io/crown-of-the-wilds">Windows · Gratuit <span class="arrow-diagonal" aria-hidden="true"></span></a>
+      </div>
+      <a class="watch" href="#trailer" data-play="base"><span class="play-icon" aria-hidden="true"></span> Vezi trailerul <span class="duration" data-duration="base"></span></a>
+    </div>
+    <div class="hero-caption"><span aria-hidden="true">✦</span> Aventura începe în The Wilds.</div>
+  </div>
+  <button type="button" class="motion" id="motion" aria-pressed="false">Pauză efecte</button>
 </section>
-<section class="story" id="info">
-<figure id="trailer"><video controls playsinline preload="none" poster="media/wilds.webp" id="base" src="media/wilds.mp4" aria-label="Trailer Crown of the Wilds"></video><figcaption>Crown of the Wilds <span>Trailer · 00:16</span></figcaption></figure>
-<article><small>Capitolul I · Gratuit</small>
-<h2>Ții podul sau ataci cetatea?</h2>
-<p>Un sat de la graniță cere întăriri. Dincolo de râu, drumul spre castelul rival e liber. Cu fiecare detașament trimis la atac, lași mai puțini apărători acasă.</p>
-<p>Alege una dintre cele patru națiuni de bază. Recrutează trupe, ridică mine și fortifică așezările. Cucerește întreaga hartă pentru victorie. Timpul îți decide numărul de stele.</p>
-<a class="link" href="https://cutufloc.itch.io/crown-of-the-wilds">Descarcă gratuit pe itch.io →</a></article>
+<div class="fieldnotes" aria-label="Lumea jocului">
+  <div class="container stat-grid">
+    <div><strong>4</strong><span>Națiuni de bază</span></div>
+    <div><strong>12</strong><span>Misiuni per națiune<br>în capitolul I</span></div>
+    <div><strong>RTS</strong><span>Strategie în timp real</span></div>
+    <div><strong>PC + telefon</strong><span>Windows x64 · versiune web</span></div>
+  </div>
+</div>
+
+<section class="section journey" id="info" aria-labelledby="info-title">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Capitolul I · Jocul de bază</div>
+      <h2 id="info-title">Fiecare cetate<br><em>schimbă cursul războiului.</em></h2>
+      <p>Un sat de la graniță cere întăriri. Dincolo de râu, drumul spre castelul rival e liber. Cu fiecare detașament trimis la atac, lași mai puțini apărători acasă.</p>
+    </div>
+    <div class="journey-grid">
+      <figure class="world-map"><img src="media/wilds.webp" alt="Harta The Wilds cu regate, deșert, munți înghețați și teritorii întunecate" width="1672" height="941" loading="lazy"><figcaption><span>HARTA LUMII</span><strong>The Wilds</strong></figcaption></figure>
+      <div class="features">
+        <article class="feature"><span class="feature-number">01</span><div><h3>Recrutează și dezvoltă</h3><p>Ridică mine, recrutează trupe și fortifică așezările pentru următoarea ofensivă.</p></div></article>
+        <article class="feature"><span class="feature-number">02</span><div><h3>Alege-ți drumul</h3><p>Controlează podurile, protejează flancurile și folosește rutele care îți oferă avantajul.</p></div></article>
+        <article class="feature"><span class="feature-number">03</span><div><h3>Cucerește regatul</h3><p>Învinge rivalii și adună stelele. Timpul îți decide performanța în fiecare misiune.</p></div></article>
+        <a class="text-link" href="https://cutufloc.itch.io/crown-of-the-wilds">Descarcă pentru Windows · Gratuit <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="story expansion" id="dlc">
-<article><small>Extensie · Capitolul II</small>
-<h2>The Far Shores</h2>
-<p>Dincolo de mare te așteaptă patru națiuni jucabile, cu propriile trupe și abilități.</p>
-<ul><li>Ironpeak Hold</li><li>Tideborn Court</li><li>Emberwing Clan</li><li>Astral Order</li></ul>
-<p>O singură licență include misiunile <b>13–24 pentru toate cele opt națiuni</b>. Pentru a începe capitolul II, termină primele 12 misiuni cu națiunea aleasă.</p>
-<div class="price"><strong>2,00 €</strong><span>Plată unică<br>Fără abonament</span></div>
-<a class="gold" href="https://buy.stripe.com/7sYcN57U6aiB0FzfKubfO00" rel="noreferrer">Cumpără DLC-ul prin Stripe ↗</a>
-<p class="fine">Necesită jocul de bază gratuit. Verifică suma și moneda afișate la plată.</p></article>
-<div><figure><video controls playsinline preload="none" poster="media/dragon.webp" id="extra" src="media/shores.mp4" aria-label="Trailer The Far Shores"></video><figcaption>The Far Shores <span>Trailer DLC · 00:16</span></figcaption></figure>
-<details><summary>Cum activez DLC-ul?</summary><p>După plată, salvează licența din pagina de confirmare. În meniul principal al jocului, deschide Settings → Activate license, apoi încarcă fișierul sau introdu codul. Păstrează o copie privată pentru reinstalare.</p></details></div>
+
+<section class="section premiere" id="trailer" aria-labelledby="trailer-title">
+  <div class="container premiere-grid">
+    <div class="premiere-intro">
+      <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Trailer oficial · Capitolul I</div>
+      <h2 id="trailer-title">În inima<br><em>bătăliei.</em></h2>
+      <p>Descoperă lumea Crown of the Wilds în mișcare. Alege-ți națiunea, pregătește apărarea și pornește la cucerire.</p>
+      <a class="text-link" href="https://cutufloc.itch.io/crown-of-the-wilds">Descarcă pentru Windows · Gratuit <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="film">
+      <div class="film-screen">
+        <video controls playsinline preload="metadata" poster="media/wilds-trailer.webp" id="base" src="media/wilds.mp4" aria-label="Trailer Crown of the Wilds">
+          Browserul tău nu poate reda acest trailer. <a href="media/wilds.mp4">Descarcă videoclipul.</a>
+        </video>
+      </div>
+      <figcaption class="film-caption"><span><small>TRAILER OFICIAL</small><strong>Crown of the Wilds</strong></span><span class="duration" data-duration="base"></span><a class="video-direct" href="media/wilds.mp4" aria-label="Deschide trailerul Crown of the Wilds ca fișier video">MP4 <span class="arrow-diagonal" aria-hidden="true"></span></a></figcaption>
+    </figure>
+  </div>
 </section>
-<section class="legal">
-<details><summary>Condiții de utilizare și rambursări</summary><p>Jocul de bază este gratuit pe Windows și telefon; extensia digitală opțională costă 2,00 € și se cumpără prin Stripe. Verifică prețul final și moneda înainte de plată. Pentru întrebări despre plată sau rambursare, folosește opțiunile de asistență ale platformei de cumpărare.</p></details>
-<details><summary>Confidențialitate</summary><p>Site-ul folosește GitHub Pages și Cloudflare Pages. Preferința pentru animații se păstrează local. Datele de plată pentru DLC se introduc pe pagina securizată Stripe.</p></details></section>
-</main><footer>Crown of the Wilds<a href="#sus">Sus ↑</a></footer>
-<dialog id="mobile" aria-labelledby="mobile-title"><form method="dialog"><button aria-label="Închide">×</button></form><h3 id="mobile-title">Joacă și instalează gratuit pe telefon</h3><p>Deschide jocul de bază gratuit în browser. DLC-ul The Far Shores rămâne opțional, 2 €.</p><p><b>Android · Chrome</b><br>Apasă ⋮ și alege „Adaugă pe ecranul de pornire” sau „Instalează aplicația”.</p><p><b>iPhone · Safari</b><br>Apasă „Partajați”, apoi „Adăugați la ecranul principal” și „Adăugați”.</p><a href="https://mariuseduardq132.github.io/Crown-of-the-Wilds/">Deschide jocul gratuit →</a></dialog>
-</body></html>
+
+<section class="expansion section" id="dlc" aria-labelledby="dlc-title">
+  <div class="expansion-heading">
+    <div class="container">
+      <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Extensie · Capitolul II</div>
+      <h2 id="dlc-title">The Far<br><em>Shores.</em></h2>
+      <p>Dincolo de mare, alte patru națiuni te așteaptă.</p>
+      <a class="watch" href="#dlc-trailer" data-play="extra"><span class="play-icon" aria-hidden="true"></span> Vezi trailerul DLC <span class="duration" data-duration="extra"></span></a>
+    </div>
+  </div>
+  <div class="container expansion-content">
+    <div class="factions-wrap"><div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Patru națiuni noi</div>
+    <div class="factions">
+      <div class="faction iron"><span aria-hidden="true">◆</span><strong>Ironpeak Hold</strong></div>
+      <div class="faction tide"><span aria-hidden="true">≈</span><strong>Tideborn Court</strong></div>
+      <div class="faction ember"><span aria-hidden="true">✶</span><strong>Emberwing Clan</strong></div>
+      <div class="faction astral"><span aria-hidden="true">✦</span><strong>Astral Order</strong></div>
+    </div></div>
+    <div class="expansion-grid">
+      <figure class="film" id="dlc-trailer">
+        <div class="film-screen"><video controls playsinline preload="metadata" poster="media/shores-trailer.webp" id="extra" src="media/shores.mp4" aria-label="Trailer The Far Shores">
+          Browserul tău nu poate reda acest trailer. <a href="media/shores.mp4">Descarcă videoclipul.</a></video></div>
+        <figcaption class="film-caption"><span><small>TRAILER DLC</small><strong>The Far Shores</strong></span><span class="duration" data-duration="extra"></span><a class="video-direct" href="media/shores.mp4" aria-label="Deschide trailerul The Far Shores ca fișier video">MP4 <span class="arrow-diagonal" aria-hidden="true"></span></a></figcaption>
+      </figure>
+      <article class="purchase">
+        <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Extinde-ți aventura</div>
+        <h3>Cucerirea continuă.</h3>
+        <p>O singură licență include misiunile <b>13–24 pentru toate cele opt națiuni</b>. Pentru a începe capitolul II, termină primele 12 misiuni cu națiunea aleasă.</p>
+        <div class="price"><strong>2,00 €</strong><span>Plată unică<br>Fără abonament</span></div>
+        <a class="button button-gold" href="https://buy.stripe.com/7sYcN57U6aiB0FzfKubfO00" rel="noreferrer">Cumpără DLC-ul prin Stripe <span class="arrow-diagonal" aria-hidden="true"></span></a>
+        <p class="fine">Necesită jocul de bază, disponibil gratuit atât pe Windows, cât și pe telefon. Verifică suma și moneda afișate la plată.</p>
+        <details><summary>Cum activez DLC-ul?</summary><p>După plată, salvează licența din pagina de confirmare. În meniul principal al jocului, deschide Settings → Activate license, apoi încarcă fișierul sau introdu codul. Păstrează o copie privată pentru reinstalare.</p></details>
+      </article>
+    </div>
+    <figure class="shore-map"><img src="media/shores.webp" width="1672" height="941" loading="lazy" alt="Atlasul The Far Shores, cu cele patru teritorii ale extensiei"><figcaption><span>ATLASUL EXTENSIEI</span><strong>Dincolo de mare</strong></figcaption></figure>
+  </div>
+</section>
+
+<section class="section gallery-section" id="galerie" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-heading"><div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Capturi din joc</div><h2 id="gallery-title">Privește regatul <em>de aproape.</em></h2><p>Imagini reale din Crown of the Wilds, versiunea 0.33.29. Selectează o imagine pentru rezoluția completă.</p></div>
+    <div class="gallery-grid" id="gallery-grid">
+      <figure class="gallery-card"><a href="media/gallery/wilds-factions.webp" aria-label="Deschide imaginea Cele patru națiuni de bază la rezoluție completă"><img src="media/gallery/wilds-factions.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Alegerea campaniei: Kingdom of Down, Frostveil Elves, Desert Scorpions și The Forsaken."></a><figcaption><strong>Cele patru națiuni de bază</strong><span>Alegerea campaniei: Kingdom of Down, Frostveil Elves, Desert Scorpions și The Forsaken.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/wilds-atlas.webp" aria-label="Deschide imaginea Atlasul The Wilds la rezoluție completă"><img src="media/gallery/wilds-atlas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Harta campaniei Kingdom of Down, cu trasee și niveluri."></a><figcaption><strong>Atlasul The Wilds</strong><span>Harta campaniei Kingdom of Down, cu trasee și niveluri.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/wilds-battle-1.webp" aria-label="Deschide imaginea Câmp de luptă în pădure la rezoluție completă"><img src="media/gallery/wilds-battle-1.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Cetăți, drumuri și poduri pe teren împădurit și teritorii întunecate."></a><figcaption><strong>Câmp de luptă în pădure</strong><span>Cetăți, drumuri și poduri pe teren împădurit și teritorii întunecate.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/wilds-detail.webp" aria-label="Deschide imaginea Trupe în detaliu la rezoluție completă"><img src="media/gallery/wilds-detail.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Imagine apropiată a trupelor în mișcare, lângă Hartglen."></a><figcaption><strong>Trupe în detaliu</strong><span>Imagine apropiată a trupelor în mișcare, lângă Hartglen.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/wilds-battle-4.webp" aria-label="Deschide imaginea Regatele deșertului și gheții la rezoluție completă"><img src="media/gallery/wilds-battle-4.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Hartă de luptă cu râuri și cetăți în două biomuri."></a><figcaption><strong>Regatele deșertului și gheții</strong><span>Hartă de luptă cu râuri și cetăți în două biomuri.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/shores-factions.webp" aria-label="Deschide imaginea Cele patru națiuni DLC la rezoluție completă"><img src="media/gallery/shores-factions.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Ironpeak Hold, Tideborn Court, Emberwing Clan și Astral Order."></a><figcaption><strong>Cele patru națiuni DLC</strong><span>Ironpeak Hold, Tideborn Court, Emberwing Clan și Astral Order.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/shores-atlas.webp" aria-label="Deschide imaginea Atlasul The Far Shores la rezoluție completă"><img src="media/gallery/shores-atlas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Harta campaniei Ironpeak Hold, cu teritoriile din capitolul II."></a><figcaption><strong>Atlasul The Far Shores</strong><span>Harta campaniei Ironpeak Hold, cu teritoriile din capitolul II.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/shores-battle-1.webp" aria-label="Deschide imaginea Frontiera Ironpeak la rezoluție completă"><img src="media/gallery/shores-battle-1.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Câmp de luptă cu teritoriu vulcanic și așezări."></a><figcaption><strong>Frontiera Ironpeak</strong><span>Câmp de luptă cu teritoriu vulcanic și așezări.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/shores-detail.webp" aria-label="Deschide imaginea Ironpeak de aproape la rezoluție completă"><img src="media/gallery/shores-detail.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Trupe în marș pe traseul de lângă Grimford."></a><figcaption><strong>Ironpeak de aproape</strong><span>Trupe în marș pe traseul de lângă Grimford.</span></figcaption></figure>
+      <figure class="gallery-card"><a href="media/gallery/shores-battle-3.webp" aria-label="Deschide imaginea Tideborn Court la rezoluție completă"><img src="media/gallery/shores-battle-3.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Câmp de luptă cu teren de coastă și unități Tideborn."></a><figcaption><strong>Tideborn Court</strong><span>Câmp de luptă cu teren de coastă și unități Tideborn.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section download-section" id="descarca" aria-labelledby="download-title">
+  <div class="container download-grid">
+    <div>
+      <div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Începe aventura</div>
+      <h2 id="download-title">Regatul te așteaptă.</h2>
+      <p>Jocul de bază este gratuit: pe Windows x64 îl descarci de pe itch.io, iar pe telefon joci versiunea web și o poți adăuga pe ecranul principal. Doar extensia opțională The Far Shores costă 2 € pe ambele platforme.</p>
+      <div class="price"><strong>Gratuit</strong><span>Jocul de bază · Windows și telefon<br>DLC The Far Shores: 2 €</span></div>
+    </div>
+    <div class="downloads">
+      <a class="button button-outline mobile-download" id="mobile-play" href="https://mariuseduardq132.github.io/Crown-of-the-Wilds/"><span>Joacă pe telefon · Gratuit</span><span class="arrow-diagonal" aria-hidden="true"></span></a>
+      <button class="button button-outline" type="button" id="install"><span>Cum instalez pe telefon?</span><span aria-hidden="true">＋</span></button>
+      <a class="button button-gold windows-download" id="windows-download" href="https://cutufloc.itch.io/crown-of-the-wilds"><span>Descarcă jocul pentru Windows · Gratuit</span><span class="arrow-diagonal" aria-hidden="true"></span></a>
+      <p class="fine">Poți deschide și pe PC linkul versiunii web. Jocul de bază se descarcă gratuit de pe itch.io. Doar licența DLC este cu plată.</p>
+    </div>
+  </div>
+</section>
+<section class="feedback-callout" aria-labelledby="feedback-title">
+  <div class="container feedback-callout-inner">
+    <div><div class="eyebrow"><span class="rune" aria-hidden="true">◆</span> Comunitate și suport</div><h2 id="feedback-title">Ai descoperit un bug?</h2><p>Spune-ne ce s-a întâmplat sau ce ai vrea să îmbunătățim. Pregătește un raport și trimite-l prin GitHub Issues.</p></div>
+    <a class="button button-outline" href="feedback.html">Feedback și rapoarte <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="legal" aria-label="Informații legale">
+  <div class="container legal-grid">
+    <details><summary>Condiții de utilizare și rambursări</summary><p>Jocul de bază este gratuit: instalatorul Windows este disponibil pe itch.io, iar pe telefon poți juca versiunea web. Doar extensia digitală opțională pentru ambele platforme costă 2,00 € și se cumpără prin Stripe. Verifică prețul final și moneda înainte de plată. Pentru întrebări despre plată sau rambursare, folosește opțiunile de asistență ale platformei de cumpărare.</p></details>
+    <details><summary>Confidențialitate</summary><p>Site-ul este static și poate păstra local preferința pentru animații. Pentru DLC, datele de plată se introduc numai pe pagina securizată Stripe. Rapoartele de feedback sunt publice dacă alegi să le trimiți prin GitHub; nu include date personale sau de plată.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="container footer-inner"><span class="footer-brand"><svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 10l9 8 6-13 6 13 9-8-4 17H9zM9 31h22M14 35h12"/></svg> Crown of the Wilds</span><a href="feedback.html">Raportează un bug / feedback <span class="arrow-diagonal" aria-hidden="true"></span></a><a href="#sus">Înapoi sus ↑</a></div></footer>
+<dialog id="mobile" aria-labelledby="mobile-title">
+  <form method="dialog"><button class="button button-outline close-dialog" aria-label="Închide">×</button></form>
+  <div class="eyebrow">Jocul de bază · Gratuit</div><h3 id="mobile-title">Instalează pe telefon</h3>
+  <p>Deschide versiunea web gratuită pe telefon; apoi o poți adăuga pe ecranul principal, fără să plătești pentru jocul de bază.</p>
+  <p><b>Android · Chrome</b><br>Apasă ⋮ și alege „Instalează aplicația” sau „Adaugă pe ecranul de pornire”, dacă opțiunea este disponibilă.</p>
+  <p><b>iPhone · Safari</b><br>Apasă Partajare, apoi „Adaugă pe ecranul principal” și confirmă.</p>
+  <p class="fine">Jocul de bază este gratuit. DLC The Far Shores este opțional și costă 2 €.</p>
+  <a class="button button-gold" id="dialog-mobile-play" href="https://mariuseduardq132.github.io/Crown-of-the-Wilds/">Deschide jocul gratuit <span aria-hidden="true">→</span></a>
+</dialog>
+</body>
+</html>
