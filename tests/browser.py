@@ -70,6 +70,12 @@ with sync_playwright() as pw:
         assert page.locator('#motion').get_attribute('aria-pressed')=='true'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),page.evaluate('({scroll:document.documentElement.scrollWidth,width:innerWidth})')
         assert page.locator('.gallery-card').count()==10
+        assert page.locator('.progression-card').count()==2
+        assert 'progresul hărții în timp real' in page.locator('#progres').inner_text().casefold()
+        assert '0 misiuni finalizate' in page.locator('#progress-before').inner_text() and 'După 4 victorii' in page.locator('#progress-after').inner_text()
+        for img in page.locator('.progression-card img').all():
+            w_img,h_img=img.evaluate('(i)=>{const r=i.getBoundingClientRect();return [r.width,r.height]}')
+            assert abs(h_img/w_img-9/16)<.02,(label,w_img,h_img)
         for img in page.locator('.gallery-card img').all():
             width,height=img.evaluate('(i)=>{const r=i.getBoundingClientRect();return [r.width,r.height]}')
             assert abs(height/width-9/16)<.02,(label,width,height)

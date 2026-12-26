@@ -66,6 +66,10 @@ assert {'base','extra'}=={a['data-play'] for _,a in p.nodes if 'data-play' in a}
 assert p.ids['windows-download']['href']=='https://cutufloc.itch.io/crown-of-the-wilds'
 assert 'hidden' not in p.ids['galerie'], 'Gallery must contain real captures before delivery'
 assert len([a for t,a in p.nodes if t=='img' and a.get('src','').startswith('media/gallery/')])>=6
+assert hashlib.sha256((root/'media/wilds.webp').read_bytes()).hexdigest()=='6e785f55eafefe46334260d4967217302189875b17b4e5fcf664edd7d3048d6a', 'Old atlas art'
+assert 'Progresul hărții în timp real' in index and 'Progresul se salvează local' in index
+assert 'progres' in p.ids and 'progress-before' in p.ids and 'progress-after' in p.ids
+assert {a['src'] for t,a in p.nodes if t=='img' and a.get('src','').startswith('media/wilds-progress-')}=={'media/wilds-progress-before.webp','media/wilds-progress-after.webp'}
 for src in re.findall(r'url\(([^)]+)\)',(root/'site.css').read_text()):
     assert (root/src.strip("'\"")).is_file(),src
 for script in ['site.js','feedback.js']:subprocess.run(['node','--check',str(root/script)],check=True)
