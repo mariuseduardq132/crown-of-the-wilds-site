@@ -3,6 +3,13 @@ Optional CHROMIUM_PATH and SCREENSHOTS env vars.
 """
 import os, threading, functools, re
 from pathlib import Path
+import time
+def wait_condition(page,expression,arg=None):
+    deadline=time.monotonic()+25
+    while time.monotonic()<deadline:
+        if page.evaluate(expression,arg):return
+        page.wait_for_timeout(100)
+    raise AssertionError(expression)
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlparse,parse_qs
 from playwright.sync_api import sync_playwright
@@ -86,7 +93,7 @@ with sync_playwright() as pw:
             assert abs(height/width-9/16)<.02,(label,width,height)
         # Progressive fast-start metadata must report the complete run, not the first fragment.
         for id,expected in [('base',50.642400),('extra',51.531767)]:
-            page.wait_for_function('(args)=>Math.abs(document.getElementById(args[0]).duration-args[1]) < .2',arg=[id,expected])
+            wait_condition(page,'(args)=>Math.abs(document.getElementById(args[0]).duration-args[1]) < .2',arg=[id,expected])
             assert page.locator(f'[data-duration="{id}"]').first.inner_text()==f'00:{int(expected+.5):02d}'
             assert page.locator('#'+id).evaluate('(v)=>v.videoWidth===1920&&v.videoHeight===1080&&!v.error')
         for img in page.locator('img').all():
@@ -105,11 +112,11 @@ with sync_playwright() as pw:
         assert page.locator('#extra').get_attribute('src')=='media/shores.mp4'
         if label=='desktop':
             for id in ['base','extra']:page.locator('#'+id).evaluate('(v)=>v.muted=true')
-            page.locator('[data-play="base"]').click();page.wait_for_function("document.getElementById('base').currentTime > .1")
-            page.locator('[data-play="extra"]').click();page.wait_for_function("document.getElementById('extra').currentTime > .1")
+            page.locator('[data-play="base"]').click();wait_condition(page,"document.getElementById('base').currentTime > .1")
+            page.locator('[data-play="extra"]').click();wait_condition(page,"document.getElementById('extra').currentTime > .1")
             assert page.locator('#base').evaluate('(v)=>v.paused') and not page.locator('#extra').evaluate('(v)=>v.paused')
             page.locator('#extra').evaluate('(v)=>{v.currentTime=v.duration-3}')
-            page.wait_for_function("(()=>{const v=document.getElementById('extra');return !v.seeking&&v.readyState>=2&&v.currentTime>v.duration-4})()")
+            wait_condition(page,"(()=>{const v=document.getElementById('extra');return !v.seeking&&v.readyState>=2&&v.currentTime>v.duration-4})()")
             page.locator('#extra').evaluate('(v)=>v.pause()')
         page.locator('nav a[href="feedback.html"]').click();assert page.url.endswith('/feedback.html')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),page.evaluate('({scroll:document.documentElement.scrollWidth,width:innerWidth})')
