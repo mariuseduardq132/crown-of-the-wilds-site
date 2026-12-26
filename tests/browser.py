@@ -8,6 +8,11 @@ from urllib.parse import urlparse,parse_qs
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        for line in (root/"_headers").read_text().splitlines()[1:]:
+            key,value=line.strip().split(":",1)
+            self.send_header(key,value.strip())
+        super().end_headers()
     """Serve ordinary files and byte ranges, like both static production hosts."""
     def log_message(self,*args):pass
     def send_head(self):
@@ -43,7 +48,7 @@ web='https://mariuseduardq132.github.io/Crown-of-the-Wilds/'
 stripe='https://buy.stripe.com/7sYcN57U6aiB0FzfKubfO00'
 with sync_playwright() as pw:
     launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage']}
-    launch['executable_path']=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium')
+    if os.environ.get('CHROMIUM_PATH'):launch['executable_path']=os.environ['CHROMIUM_PATH']
     browser=pw.chromium.launch(**launch)
     for label,w,h in [('desktop',1440,900),('tablet',800,900),('mobile',390,844),('narrow',320,720)]:
         context=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,reduced_motion='reduce',is_mobile=label in ['mobile','narrow'],has_touch=label in ['mobile','narrow'])
