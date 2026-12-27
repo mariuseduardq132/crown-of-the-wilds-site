@@ -82,6 +82,12 @@ with sync_playwright() as pw:
         assert page.locator('#motion').get_attribute('aria-pressed')=='true'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),page.evaluate('({scroll:document.documentElement.scrollWidth,width:innerWidth})')
         assert page.locator('.gallery-card').count()==10
+        assert page.locator('#noutati').get_attribute('data-release-version')
+        assert page.locator('#noutati .release-card').count()>=3
+        assert page.locator('.release-link').get_attribute('href')=='#noutati'
+        for img in page.locator('#noutati img').all():
+            img.scroll_into_view_if_needed();img.evaluate('(i)=>i.decode()')
+            assert img.evaluate('(i)=>i.naturalWidth>0 && i.closest("a").getAttribute("href")===i.getAttribute("src")')
         assert page.locator('.progression-card').count()==2
         assert 'progresul hărții în timp real' in page.locator('#progres').inner_text().casefold()
         assert '0 misiuni finalizate' in page.locator('#progress-before').inner_text() and 'După 4 victorii' in page.locator('#progress-after').inner_text()
