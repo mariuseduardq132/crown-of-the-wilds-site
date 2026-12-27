@@ -65,6 +65,11 @@ for filename,sha in {'media/wilds.mp4':'a0105449e2b32b464454a19554dee5f6ba67f0ed
 assert {'base','extra'}=={a['data-play'] for _,a in p.nodes if 'data-play' in a}
 assert p.ids['windows-download']['href']=='https://cutufloc.itch.io/crown-of-the-wilds'
 assert 'hidden' not in p.ids['galerie'], 'Gallery must contain real captures before delivery'
+assert 'noutati' in p.ids and p.ids['noutati'].get('data-release-version')
+assert p.ids['noutati']['data-release-version'] in index
+release_images=[a for t,a in p.nodes if t=='img' and a.get('src','').startswith('media/gallery/'+p.ids['noutati']['data-release-version']+'/')]
+assert len(release_images)>=3 and all((root/a['src']).stat().st_size<600_000 for a in release_images)
+assert 'sesiuni de joc de test' in index
 assert len([a for t,a in p.nodes if t=='img' and a.get('src','').startswith('media/gallery/')])>=6
 assert hashlib.sha256((root/'media/wilds.webp').read_bytes()).hexdigest()=='6e785f55eafefe46334260d4967217302189875b17b4e5fcf664edd7d3048d6a', 'Old atlas art'
 assert 'Progresul hărții în timp real' in index and 'Progresul se salvează local' in index

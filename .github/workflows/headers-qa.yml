@@ -1,5 +1,7 @@
 name: Static headers and media QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [codita/site031]
 permissions:
