@@ -313,3 +313,16 @@ nav a[aria-current="page"] { color: var(--gold-bright); text-decoration: underli
 .progression-card figcaption span { font-size:13px; color:var(--muted) }
 .progression-note { margin-top:12px; max-width:800px }
 @media (max-width:760px) { .progression-grid { grid-template-columns:1fr;gap:14px } .progression-heading p { font-size:14px } }
+
+/* New release snapshots use their real rendered proportions. */
+.release-link { color:var(--gold-bright); text-decoration:underline; text-underline-offset:3px; font-weight:650 }
+.release-section { background:linear-gradient(160deg,#14221b,#0c1412 70%); border-bottom:1px solid var(--line) }
+.release-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.release-card { min-width:0; border:1px solid var(--line); background:var(--panel); overflow:hidden; display:flex; flex-direction:column }
+.release-card a { display:block; background:#0a110e }
+.release-card img { width:100%; aspect-ratio:16/9; object-fit:contain; height:auto }
+.release-card figcaption { display:flex; flex-direction:column; gap:5px; padding:16px 18px }
+.release-card strong { color:var(--gold-bright); font:400 23px/1.2 var(--serif) }
+.release-card figcaption span { font-size:14px; color:var(--muted) }
+.release-note { margin:18px 0 12px }
+@media (max-width:760px) { .release-grid { grid-template-columns:1fr; gap:15px } .release-card strong { font-size:21px } .release-card figcaption { padding:13px 15px } }
