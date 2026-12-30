@@ -35,7 +35,7 @@ for name,page in pages.items():
             refs+=1
 index=(root/'index.html').read_text();p=pages['index.html'];feedback=(root/'feedback.html').read_text()
 web='https://mariuseduardq132.github.io/Crown-of-the-Wilds/'
-assert 'Jocul de bază este gratuit: instalatorul Windows este disponibil pe itch.io' in index
+assert 'Jocul de bază este gratuit: instalatorul Windows 0.33.35 este disponibil pe GitHub' in index
 assert 'Doar extensia digitală opțională pentru ambele platforme costă 2,00 €' in index
 assert 'Windows · 2 €' not in index and 'Windows · 2 €' not in feedback
 assert 'Instalatorul Windows costă' not in index and 'Oferta plătită de pe itch.io' not in index
@@ -43,9 +43,11 @@ assert 'Cumpără pentru Windows' not in index and 'Cumpără jocul pentru Windo
 assert index.count(web)==3
 for id in ['hero-mobile-play','mobile-play','dialog-mobile-play']:assert p.ids[id]['href']==web
 assert 'Android · Chrome' in index and 'iPhone · Safari' in index
-assert 'Crown-of-the-Wilds/releases' not in index
+release='https://github.com/mariuseduardq132/Crown-of-the-Wilds/releases/download/v0.33.35/Crown-Setup-0.33.35-x64.exe'
+assert index.count(release)==5
+assert all(a.get('href')==release for _,a in p.nodes if '/releases/' in a.get('href',''))
 assert 'downloads.js' not in index and not (root/'downloads.js').exists()
-assert index.count('https://cutufloc.itch.io/crown-of-the-wilds')>=5
+assert p.ids['itch-download']['href']=='https://cutufloc.itch.io/crown-of-the-wilds' and 'itch.io · Windows 0.33.34 · Gratuit' in index
 assert index.count('https://buy.stripe.com/7sYcN57U6aiB0FzfKubfO00')==1
 assert index.count('2,00 €')>=2 and 'Nu include' in feedback and 'Raport public' in feedback
 assert 'pagina de confirmare' in index and 'coduri de licență' in feedback
@@ -63,7 +65,8 @@ for filename,sha in {'media/wilds.mp4':'a0105449e2b32b464454a19554dee5f6ba67f0ed
     assert 0<asset.stat().st_size<=11_000_000,filename
     assert hashlib.sha256(asset.read_bytes()).hexdigest()==sha,filename
 assert {'base','extra'}=={a['data-play'] for _,a in p.nodes if 'data-play' in a}
-assert p.ids['windows-download']['href']=='https://cutufloc.itch.io/crown-of-the-wilds'
+assert p.ids['windows-download']['href']==release
+assert p.ids['noutati']['data-release-version']=='0.33.35'
 assert 'hidden' not in p.ids['galerie'], 'Gallery must contain real captures before delivery'
 assert 'noutati' in p.ids and p.ids['noutati'].get('data-release-version')
 assert p.ids['noutati']['data-release-version'] in index
