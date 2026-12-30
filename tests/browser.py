@@ -52,7 +52,7 @@ base=f'http://127.0.0.1:{server.server_port}/'
 out=Path(os.environ.get('SCREENSHOTS','/tmp/crown-site-paid-qa'));out.mkdir(exist_ok=True,parents=True)
 itch='https://cutufloc.itch.io/crown-of-the-wilds'
 web='https://mariuseduardq132.github.io/Crown-of-the-Wilds/'
-release='https://github.com/mariuseduardq132/Crown-of-the-Wilds/releases/download/v0.33.35/Crown-Setup-0.33.35-x64.exe'
+release='https://github.com/mariuseduardq132/Crown-of-the-Wilds/releases/download/v0.33.36/Crown-Setup-0.33.36-x64.exe'
 stripe='https://buy.stripe.com/7sYcN57U6aiB0FzfKubfO00'
 with sync_playwright() as pw:
     launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage']}
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         assert page.locator('#windows-download').get_attribute('href')==release
         assert page.locator('#itch-download').get_attribute('href')==itch
         assert '0.33.34' in page.locator('#itch-download').inner_text()
-        assert 'Windows 0.33.35 · Gratuit' in page.locator('#windows-download').inner_text()
+        assert 'Windows 0.33.36 · Gratuit' in page.locator('#windows-download').inner_text()
         assert 'Windows · 2 €' not in page.locator('body').inner_text()
         assert 'Doar extensia opțională The Far Shores costă 2 €' in page.locator('#descarca').inner_text()
         assert page.locator('#hero-mobile-play').get_attribute('href')==web
@@ -81,13 +81,13 @@ with sync_playwright() as pw:
         assert page.locator(f'a[href="{itch}"]').count()==1
         assert page.locator(f'a[href="{release}"]').count()==5
         assert page.locator('a[href*="/releases/"]').count()==5
-        assert all('0.33.35' in a.inner_text() for a in page.locator(f'a[href="{release}"]').all())
+        assert all('0.33.36' in a.inner_text() for a in page.locator(f'a[href="{release}"]').all())
         assert page.locator('main video').count()==2
         for selector in ['#info','#trailer','#dlc','#descarca','#install','#galerie','#feedback-title']:assert page.locator(selector).count()==1
         assert page.locator('#motion').get_attribute('aria-pressed')=='true'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),page.evaluate('({scroll:document.documentElement.scrollWidth,width:innerWidth})')
         assert page.locator('.gallery-card').count()==10
-        assert page.locator('#noutati').get_attribute('data-release-version')=='0.33.35'
+        assert page.locator('#noutati').get_attribute('data-release-version')=='0.33.36'
         assert page.locator('#noutati .release-card').count()>=3
         assert page.locator('.release-link').get_attribute('href')=='#noutati'
         for img in page.locator('#noutati img').all():
